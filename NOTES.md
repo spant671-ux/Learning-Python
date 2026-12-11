@@ -540,6 +540,85 @@ print(my_tesla.tell_model())  # Inherited method -> Tesla Roadster
 * **Forgetting `self`**: Every instance method must take `self` as its first parameter; omitting it raises a `TypeError` when called on an object.
 * **Overriding `__init__` Without `super()`**: If a child class defines its own `__init__`, the parent's `__init__` will not run automatically unless you explicitly call `super().__init__(...)`.
 
+### 5. The 4 Pillars of OOP & Advanced Features
+
+```mermaid
+graph TD
+    OOP["4 Pillars of OOP"] --> P1["1. Inheritance<br/>Electric_Car(Car) + super()"]
+    OOP --> P2["2. Encapsulation<br/>__private, _protected, getters/setters"]
+    OOP --> P3["3. Polymorphism<br/>Method overriding, Duck typing"]
+    OOP --> P4["4. Abstraction<br/>ABC & @abstractmethod"]
+```
+
+#### A. Encapsulation (`encapsulation.py`)
+```python
+class Car:
+    def __init__(self, brand, model, color):
+        self.__brand = brand   # Private (name-mangled: _Car__brand)
+        self._color = color    # Protected (internal/subclass convention)
+        self.model = model     # Public
+
+    def get_brand(self):       # Getter
+        return f"{self.__brand}!"
+
+    def set_brand(self, new_brand):  # Setter with validation
+        if new_brand.strip():
+            self.__brand = new_brand
+```
+
+#### B. Polymorphism (`polymorphism.py`)
+```python
+class Car:
+    def fuel_type(self): return "Petrol or Diesel"
+
+class Electric_Car(Car):
+    def fuel_type(self): return "Electric Charge"  # Method Overriding
+
+# Same method call, different behavior:
+print(Car().fuel_type())           # Petrol or Diesel
+print(Electric_Car().fuel_type())  # Electric Charge
+```
+
+#### C. Abstraction (`abstraction.py`)
+```python
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self): pass       # Subclasses MUST implement this
+
+class Square(Shape):
+    def __init__(self, side): self.side = side
+    def area(self): return self.side * self.side
+```
+
+#### D. Class/Static Methods & Dunder Methods (`dunder_and_methods.py`)
+```python
+class Car:
+    total_cars = 0  # Class attribute (shared across all objects)
+    def __init__(self, brand):
+        self.brand = brand
+        Car.total_cars += 1
+
+    @classmethod
+    def get_total_cars(cls): return cls.total_cars
+
+    @staticmethod
+    def general_description(): return "Wheeled motor vehicle"
+
+    def __str__(self): return f"Car({self.brand})"
+```
+
+| Concept | File | Key Syntax / Mechanism | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Classes & Objects** | `main.py` | `class Car:`, `__init__`, `self` | Define blueprints and instantiate object instances |
+| **Inheritance** | `inheritance.py` | `class Electric_Car(Car):`, `super().__init__()` | Reuse parent attributes and methods in child classes |
+| **Encapsulation** | `encapsulation.py` | `self.__brand`, `get_brand()`, `set_brand()` | Hide internal data via name mangling (`__var`) and validate updates |
+| **Polymorphism** | `polymorphism.py` | Method overriding (`fuel_type()`), Duck typing | Same method name behaves differently across classes |
+| **Abstraction** | `abstraction.py` | `from abc import ABC, abstractmethod` | Enforce method contracts on subclasses without exposing internals |
+| **Class & Static Methods** | `dunder_and_methods.py` | `@classmethod` (`cls`), `@staticmethod`, `total_cars` | Shared class state and utility functions without instance state |
+| **Dunder Methods** | `dunder_and_methods.py` | `__init__`, `__str__`, `__add__` | Customize object string display and operator (`+`) behavior |
+
 ---
 
 ## 📊 Quick Revision Matrix
@@ -564,3 +643,5 @@ print(my_tesla.tell_model())  # Inherited method -> Tesla Roadster
 8. **Raise Exceptions**: `raise ValueError("msg")` manually triggers an exception.
 9. **File Context Manager**: `with open(f, 'r') as f:` automatically closes files safely even on exceptions.
 10. **OOP Inheritance**: `super().__init__(...)` delegates parent attribute initialization from a subclass.
+11. **Encapsulation**: `__var` triggers name mangling; expose via getter/setter methods.
+12. **Abstraction**: Inherit `ABC` and use `@abstractmethod` to enforce required methods on subclasses.

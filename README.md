@@ -34,7 +34,12 @@ Welcome to my Python learning repository! This repo documents my journey masteri
 | 14 | [`06exception-handling`](./06exception-handling) | [`new.py`](./06exception-handling/new.py) | Exception Handling | Errors vs Exceptions, `try`, `except`, `else`, `finally`, manual exception triggering via `raise` |
 | 15 | [`07file-handling`](./07file-handling) | [`main.py`](./07file-handling/main.py) | File Handling | Persistent file storage, access modes (`'r'`, `'w'`, `'a'`), reading methods (`read`, `readline`, line iteration), writing (`write`, `writelines`), resource cleanup (`close`), and the `with` context manager |
 | 16 | [`07file-handling/project`](./07file-handling/project) | [`main.py`](./07file-handling/project/main.py) | Project: File Management System | CLI CRUD File Manager using `pathlib` and file handling: directory listing (`glob`), creating files, reading content, updating (append/overwrite), deleting (`unlink`), and menu navigation |
-| 17 | [`08oops`](./08oops) | [`main.py`](./08oops/main.py) | Object-Oriented Programming | Classes & objects, `__init__` constructor, `self`, instance attributes & methods, single inheritance (`Electric_Car(Car)`), and `super()` |
+| 17 | [`08oops`](./08oops) | [`main.py`](./08oops/main.py) | OOP — Classes & Objects | Classes & objects, `__init__` constructor, `self`, instance attributes, and instance methods |
+| 18 | [`08oops`](./08oops) | [`inheritance.py`](./08oops/inheritance.py) | OOP — Inheritance | Single inheritance (`Electric_Car(Car)`), reusing parent attributes/methods, and `super().__init__()` |
+| 19 | [`08oops`](./08oops) | [`encapsulation.py`](./08oops/encapsulation.py) | OOP — Encapsulation | Public (`var`), Protected (`_var`), Private (`__var` name mangling), and controlled access via getter/setter methods |
+| 20 | [`08oops`](./08oops) | [`polymorphism.py`](./08oops/polymorphism.py) | OOP — Polymorphism | Method overriding (`fuel_type()`), duck typing (`move()`), and built-in operator polymorphism (`+`) |
+| 21 | [`08oops`](./08oops) | [`abstraction.py`](./08oops/abstraction.py) | OOP — Abstraction | Abstract Base Classes (`ABC`), `@abstractmethod` contracts (`Shape` → `Circle`, `Square`) |
+| 22 | [`08oops`](./08oops) | [`dunder_and_methods.py`](./08oops/dunder_and_methods.py) | OOP — Methods & Dunders | Class vs instance attributes (`total_cars`), `@classmethod`, `@staticmethod`, and dunder methods (`__str__`, `__add__`) |
 
 ---
 
@@ -88,8 +93,13 @@ python "06exception-handling/new.py"
 python "07file-handling/main.py"
 python "07file-handling/project/main.py"
 
-# Object-Oriented Programming
+# Object-Oriented Programming (OOP)
 python "08oops/main.py"
+python "08oops/inheritance.py"
+python "08oops/encapsulation.py"
+python "08oops/polymorphism.py"
+python "08oops/abstraction.py"
+python "08oops/dunder_and_methods.py"
 ```
 
 ---
@@ -122,7 +132,7 @@ python "08oops/main.py"
 - [x] Exception Handling (`try`, `except`, `else`, `finally`, `raise`)
 - [x] File Handling (Modes: r/w/a, read/readline, write/writelines, with Context Manager)
 - [x] Object-Oriented Programming — Basics & Inheritance (Classes, Objects, `__init__`, `self`, `super()`)
-- [ ] Object-Oriented Programming — Advanced (Polymorphism, Encapsulation, Abstraction)
+- [x] Object-Oriented Programming — Advanced (Encapsulation, Polymorphism, Abstraction, `@classmethod`/`@staticmethod`, Dunder Methods)
 
 ---
 
