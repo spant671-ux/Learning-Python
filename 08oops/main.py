@@ -19,3 +19,24 @@ my_car = Car("Ferrari", "GT")
 
 # Calling the instance method on my_car -> Output: Ferrari GT
 print(my_car.tell_model())
+
+# --- Inheritance ---
+# Child class (subclass) Electric_Car inherits attributes and methods from Parent class (superclass) Car
+class Electric_Car(Car):
+    def __init__(self, brand, model, battery_size):
+        # super() calls the parent (Car) constructor to initialize brand and model
+        super().__init__(brand, model)
+        # Child-specific instance attribute
+        self.battery_size = battery_size
+
+
+# Instantiating the child class
+my_tesla = Electric_Car("Tesla", "Roadster", "85kWH")
+
+# Accessing inherited attributes directly
+print(f"Car's name is {my_tesla.brand} and model is {my_tesla.model}")
+
+# Calling an inherited method from the parent Car class -> Output: Tesla Roadster
+print(my_tesla.tell_model())
+
+
