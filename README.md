@@ -35,11 +35,12 @@ Welcome to my Python learning repository! This repo documents my journey masteri
 | 15 | [`07file-handling`](./07file-handling) | [`main.py`](./07file-handling/main.py) | File Handling | Persistent file storage, access modes (`'r'`, `'w'`, `'a'`), reading methods (`read`, `readline`, line iteration), writing (`write`, `writelines`), resource cleanup (`close`), and the `with` context manager |
 | 16 | [`07file-handling/project`](./07file-handling/project) | [`main.py`](./07file-handling/project/main.py) | Project: File Management System | CLI CRUD File Manager using `pathlib` and file handling: directory listing (`glob`), creating files, reading content, updating (append/overwrite), deleting (`unlink`), and menu navigation |
 | 17 | [`08oops`](./08oops) | [`main.py`](./08oops/main.py) | OOP — Classes & Objects | Classes & objects, `__init__` constructor, `self`, instance attributes, and instance methods |
-| 18 | [`08oops`](./08oops) | [`inheritance.py`](./08oops/inheritance.py) | OOP — Inheritance | Single inheritance (`Electric_Car(Car)`), reusing parent attributes/methods, and `super().__init__()` |
+| 18 | [`08oops`](./08oops) | [`inheritance.py`](./08oops/inheritance.py) | OOP — Inheritance | All 5 types (Single, Multilevel, Multiple + MRO, Hierarchical, Hybrid) and `super().__init__()` |
 | 19 | [`08oops`](./08oops) | [`encapsulation.py`](./08oops/encapsulation.py) | OOP — Encapsulation | Public (`var`), Protected (`_var`), Private (`__var` name mangling), and controlled access via getter/setter methods |
 | 20 | [`08oops`](./08oops) | [`polymorphism.py`](./08oops/polymorphism.py) | OOP — Polymorphism | Method overriding (`fuel_type()`), duck typing (`move()`), and built-in operator polymorphism (`+`) |
 | 21 | [`08oops`](./08oops) | [`abstraction.py`](./08oops/abstraction.py) | OOP — Abstraction | Abstract Base Classes (`ABC`), `@abstractmethod` contracts (`Shape` → `Circle`, `Square`) |
 | 22 | [`08oops`](./08oops) | [`dunder_and_methods.py`](./08oops/dunder_and_methods.py) | OOP — Methods & Dunders | Class vs instance attributes (`total_cars`), `@classmethod`, `@staticmethod`, and dunder methods (`__str__`, `__add__`) |
+| 23 | [`09decorators`](./09decorators) | [`main.py`](./09decorators/main.py) | Decorators | Higher-order functions, `@decorator` syntax, `wrapper(*args, **kwargs)`, call logging, and execution timer decorator |
 
 ---
 
@@ -100,6 +101,9 @@ python "08oops/encapsulation.py"
 python "08oops/polymorphism.py"
 python "08oops/abstraction.py"
 python "08oops/dunder_and_methods.py"
+
+# Decorators
+python "09decorators/main.py"
 ```
 
 ---
@@ -133,6 +137,7 @@ python "08oops/dunder_and_methods.py"
 - [x] File Handling (Modes: r/w/a, read/readline, write/writelines, with Context Manager)
 - [x] Object-Oriented Programming — Basics & Inheritance (Classes, Objects, `__init__`, `self`, `super()`)
 - [x] Object-Oriented Programming — Advanced (Encapsulation, Polymorphism, Abstraction, `@classmethod`/`@staticmethod`, Dunder Methods)
+- [x] Decorators (`@decorator`, `wrapper(*args, **kwargs)`, Practical Timer & Logging)
 
 ---
 

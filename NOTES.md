@@ -17,6 +17,7 @@ A structured, balanced reference guide covering core Python fundamentals, contro
 - [Module 10: Exception Handling (`06exception-handling`)](#module-10-exception-handling-06exception-handling)
 - [Module 11: File Handling (`07file-handling`)](#module-11-file-handling-07file-handling)
 - [Module 12: Object-Oriented Programming (`08oops`)](#module-12-object-oriented-programming-08oops)
+- [Module 13: Decorators (`09decorators`)](#module-13-decorators-09decorators)
 - [📊 Quick Revision Matrix](#-quick-revision-matrix)
 
 ---
@@ -612,12 +613,51 @@ class Car:
 | Concept | File | Key Syntax / Mechanism | Purpose |
 | :--- | :--- | :--- | :--- |
 | **Classes & Objects** | `main.py` | `class Car:`, `__init__`, `self` | Define blueprints and instantiate object instances |
-| **Inheritance** | `inheritance.py` | `class Electric_Car(Car):`, `super().__init__()` | Reuse parent attributes and methods in child classes |
+| **Inheritance** | `inheritance.py` | `class Electric_Car(Car):`, `super().__init__()` | 5 types: Single, Multilevel, Multiple (MRO), Hierarchical, Hybrid |
 | **Encapsulation** | `encapsulation.py` | `self.__brand`, `get_brand()`, `set_brand()` | Hide internal data via name mangling (`__var`) and validate updates |
 | **Polymorphism** | `polymorphism.py` | Method overriding (`fuel_type()`), Duck typing | Same method name behaves differently across classes |
 | **Abstraction** | `abstraction.py` | `from abc import ABC, abstractmethod` | Enforce method contracts on subclasses without exposing internals |
 | **Class & Static Methods** | `dunder_and_methods.py` | `@classmethod` (`cls`), `@staticmethod`, `total_cars` | Shared class state and utility functions without instance state |
 | **Dunder Methods** | `dunder_and_methods.py` | `__init__`, `__str__`, `__add__` | Customize object string display and operator (`+`) behavior |
+
+---
+
+## Module 13: Decorators (`09decorators`)
+
+### 1. Key Concepts
+* **First-Class Functions**: In Python, functions can be passed as arguments, returned from other functions, and assigned to variables.
+* **Decorator**: A higher-order function that wraps another function to add behavior **before/after** it executes without modifying its source code.
+* **`@decorator` Syntax**: Syntactic sugar for `fn = decorator(fn)`.
+
+### 2. Architecture Diagram: Decorator Execution Flow
+```mermaid
+graph LR
+    Call["Call: add(10, 20)"] --> Wrapper["wrapper(*args, **kwargs)"]
+    Wrapper --> Before["1. Run Before Logic"]
+    Before --> Orig["2. Call Original func(*args, **kwargs)"]
+    Orig --> After["3. Run After Logic & Return Result"]
+```
+
+### 3. Syntax & Examples
+```python
+def my_decorator(func):
+    def wrapper(*args, **kwargs):
+        print("Before function runs")
+        result = func(*args, **kwargs)   # Forward args & capture return value
+        print("After function runs")
+        return result
+    return wrapper
+
+@my_decorator
+def add(a, b):
+    return a + b
+
+print(add(5, 3))
+```
+
+### 4. ⚠️ Common Traps & Gotchas
+* **Forgetting `return result`**: If `wrapper` doesn't `return func(...)`, the decorated function will always return `None`.
+* **Missing `*args, **kwargs`**: Without them, the decorator crashes on any function that accepts parameters.
 
 ---
 
