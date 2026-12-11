@@ -34,6 +34,7 @@ Welcome to my Python learning repository! This repo documents my journey masteri
 | 14 | [`06exception-handling`](./06exception-handling) | [`new.py`](./06exception-handling/new.py) | Exception Handling | Errors vs Exceptions, `try`, `except`, `else`, `finally`, manual exception triggering via `raise` |
 | 15 | [`07file-handling`](./07file-handling) | [`main.py`](./07file-handling/main.py) | File Handling | Persistent file storage, access modes (`'r'`, `'w'`, `'a'`), reading methods (`read`, `readline`, line iteration), writing (`write`, `writelines`), resource cleanup (`close`), and the `with` context manager |
 | 16 | [`07file-handling/project`](./07file-handling/project) | [`main.py`](./07file-handling/project/main.py) | Project: File Management System | CLI CRUD File Manager using `pathlib` and file handling: directory listing (`glob`), creating files, reading content, updating (append/overwrite), deleting (`unlink`), and menu navigation |
+| 17 | [`08oops`](./08oops) | [`main.py`](./08oops/main.py) | Object-Oriented Programming | Classes & objects, `__init__` constructor, `self`, instance attributes & methods, single inheritance (`Electric_Car(Car)`), and `super()` |
 
 ---
 
@@ -86,6 +87,9 @@ python "06exception-handling/new.py"
 # File Handling Basics & Project
 python "07file-handling/main.py"
 python "07file-handling/project/main.py"
+
+# Object-Oriented Programming
+python "08oops/main.py"
 ```
 
 ---
@@ -117,13 +121,14 @@ python "07file-handling/project/main.py"
 - [x] Functions (`def`, parameters, positional & keyword args, default values, `return`)
 - [x] Exception Handling (`try`, `except`, `else`, `finally`, `raise`)
 - [x] File Handling (Modes: r/w/a, read/readline, write/writelines, with Context Manager)
-- [ ] Object-Oriented Programming (Classes, Objects, Inheritance, Polymorphism)
+- [x] Object-Oriented Programming — Basics & Inheritance (Classes, Objects, `__init__`, `self`, `super()`)
+- [ ] Object-Oriented Programming — Advanced (Polymorphism, Encapsulation, Abstraction)
 
 ---
 
 ## 📖 Study Handbook & Notes
 
-- **[NOTES.md](./NOTES.md)**: Curated, balanced conceptual study notes across all modules (Basics, Control Flow, Iterations, Functions, Data Structures, Exception Handling, File Handling) with hand-drawable visual Mermaid architecture diagrams, code patterns, and golden interview rules.
+- **[NOTES.md](./NOTES.md)**: Curated, balanced conceptual study notes across all modules (Basics, Control Flow, Iterations, Functions, Data Structures, Exception Handling, File Handling, OOP) with hand-drawable visual Mermaid architecture diagrams, code patterns, and golden interview rules.
 
 ---
 

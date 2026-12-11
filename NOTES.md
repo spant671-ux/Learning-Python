@@ -16,6 +16,7 @@ A structured, balanced reference guide covering core Python fundamentals, contro
 - [Module 9: Dictionaries — Key-Value Hashmaps (`05data-structures`)](#module-9-dictionaries--key-value-hashmaps-05data-structures)
 - [Module 10: Exception Handling (`06exception-handling`)](#module-10-exception-handling-06exception-handling)
 - [Module 11: File Handling (`07file-handling`)](#module-11-file-handling-07file-handling)
+- [Module 12: Object-Oriented Programming (`08oops`)](#module-12-object-oriented-programming-08oops)
 - [📊 Quick Revision Matrix](#-quick-revision-matrix)
 
 ---
@@ -494,6 +495,53 @@ with open("list.txt", "w") as f:
 
 ---
 
+## Module 12: Object-Oriented Programming (`08oops`)
+
+### 1. Key Concepts
+* **Class & Object**: A **Class** is a blueprint/template (`Car`), while an **Object** is a concrete instance created from that blueprint (`my_car`).
+* **`__init__` Constructor**: A special dunder method that runs automatically when a new object is instantiated to initialize its attributes.
+* **`self` Reference**: Refers to the current object instance calling the method, giving access to its own attributes and methods.
+* **Inheritance**: Allows a child class (`Electric_Car`) to inherit attributes and methods from a parent class (`Car`), promoting code reuse.
+* **`super()`**: Calls the parent class's constructor or methods from inside the child class.
+
+### 2. Architecture Diagram: Class Inheritance
+```mermaid
+graph TD
+    Parent["Parent Class: Car<br/>brand, model, tell_model()"] --> Child["Child Class: Electric_Car(Car)<br/>+ battery_size (via super())"]
+    Parent --> Obj1["Object: my_car ('Ferrari', 'GT')"]
+    Child --> Obj2["Object: my_tesla ('Tesla', 'Roadster', '85kWH')"]
+```
+
+### 3. Syntax & Examples
+```python
+# 1. Parent Class (Blueprint)
+class Car:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+
+    def tell_model(self):
+        return f"{self.brand} {self.model}"
+
+my_car = Car("Ferrari", "GT")
+print(my_car.tell_model())  # Ferrari GT
+
+# 2. Child Class (Inheritance + super())
+class Electric_Car(Car):
+    def __init__(self, brand, model, battery_size):
+        super().__init__(brand, model)  # Initialize parent attributes
+        self.battery_size = battery_size
+
+my_tesla = Electric_Car("Tesla", "Roadster", "85kWH")
+print(my_tesla.tell_model())  # Inherited method -> Tesla Roadster
+```
+
+### 4. ⚠️ Common Traps & Gotchas
+* **Forgetting `self`**: Every instance method must take `self` as its first parameter; omitting it raises a `TypeError` when called on an object.
+* **Overriding `__init__` Without `super()`**: If a child class defines its own `__init__`, the parent's `__init__` will not run automatically unless you explicitly call `super().__init__(...)`.
+
+---
+
 ## 📊 Quick Revision Matrix
 
 ### The 4 Python Data Structures
@@ -515,3 +563,4 @@ with open("list.txt", "w") as f:
 7. **Cleanup Guarantee**: `finally:` is guaranteed to execute, making it ideal for closing files/connections.
 8. **Raise Exceptions**: `raise ValueError("msg")` manually triggers an exception.
 9. **File Context Manager**: `with open(f, 'r') as f:` automatically closes files safely even on exceptions.
+10. **OOP Inheritance**: `super().__init__(...)` delegates parent attribute initialization from a subclass.
