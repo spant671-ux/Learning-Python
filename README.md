@@ -41,6 +41,7 @@ Welcome to my Python learning repository! This repo documents my journey masteri
 | 21 | [`08oops`](./08oops) | [`abstraction.py`](./08oops/abstraction.py) | OOP — Abstraction | Abstract Base Classes (`ABC`), `@abstractmethod` contracts (`Shape` → `Circle`, `Square`) |
 | 22 | [`08oops`](./08oops) | [`dunder_and_methods.py`](./08oops/dunder_and_methods.py) | OOP — Methods & Dunders | Class vs instance attributes (`total_cars`), `@classmethod`, `@staticmethod`, and dunder methods (`__str__`, `__add__`) |
 | 23 | [`09decorators`](./09decorators) | [`main.py`](./09decorators/main.py) | Decorators | Higher-order functions, `@decorator` syntax, `wrapper(*args, **kwargs)`, call logging, and execution timer decorator |
+| 24 | [`10numpy`](./10numpy) | [`main.ipynb`](./10numpy/main.ipynb) | NumPy & Jupyter | JupyterLab notebook setup, `ndarray` fundamentals |
 
 ---
 
@@ -138,6 +139,7 @@ python "09decorators/main.py"
 - [x] Object-Oriented Programming — Basics & Inheritance (Classes, Objects, `__init__`, `self`, `super()`)
 - [x] Object-Oriented Programming — Advanced (Encapsulation, Polymorphism, Abstraction, `@classmethod`/`@staticmethod`, Dunder Methods)
 - [x] Decorators (`@decorator`, `wrapper(*args, **kwargs)`, Practical Timer & Logging)
+- [ ] NumPy (`ndarray`, Slicing, Reshaping, Broadcasting, Aggregations)
 
 ---
 

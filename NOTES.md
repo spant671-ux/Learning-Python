@@ -18,6 +18,7 @@ A structured, balanced reference guide covering core Python fundamentals, contro
 - [Module 11: File Handling (`07file-handling`)](#module-11-file-handling-07file-handling)
 - [Module 12: Object-Oriented Programming (`08oops`)](#module-12-object-oriented-programming-08oops)
 - [Module 13: Decorators (`09decorators`)](#module-13-decorators-09decorators)
+- [Module 14: NumPy — Numerical Python (`10numpy`)](#module-14-numpy--numerical-python-10numpy)
 - [📊 Quick Revision Matrix](#-quick-revision-matrix)
 
 ---
@@ -661,6 +662,124 @@ print(add(5, 3))
 
 ---
 
+## Module 14: NumPy — Numerical Python (`10numpy`)
+
+### 1. Key Concepts — Why NumPy Over Python Lists?
+NumPy (`import numpy as np`) provides the **`ndarray`** (N-dimensional array) object, which stores elements of the **same data type** in a **contiguous block of memory**. This allows C-speed **vectorized operations** (math on entire arrays without Python `for` loops).
+
+| Feature | Python `list` | NumPy `ndarray` |
+| :--- | :--- | :--- |
+| **Data Types** | Heterogeneous (mixed types) | **Homogeneous** (single fixed `dtype`, e.g., `int64`, `float64`) |
+| **Memory Layout** | Array of pointers to scattered objects | **Contiguous memory block** (compact & cache-friendly) |
+| **Speed** | Slower (type checks per iteration in loops) | **10x–100x faster** (compiled C/SIMD vectorized execution) |
+| **Math Operations** | `[1, 2] * 2` $\rightarrow$ `[1, 2, 1, 2]` (repeats) | `np.array([1, 2]) * 2` $\rightarrow$ `[2, 4]` (element-wise) |
+
+### 2. Architecture Diagram: List vs `ndarray` Memory & Axis Rules
+```mermaid
+graph LR
+    List["Python List: [10, 20, 30]"] --> Ptrs["Scattered Object Pointers (Slow)"]
+    ND["NumPy ndarray: np.array([10, 20, 30])"] --> Contig["Contiguous Typed Memory Block (Fast C Vectorization)"]
+```
+
+### 3. Creating Arrays & Inspecting Attributes
+```python
+import numpy as np
+
+# 1. From Python Lists
+a = np.array([1, 2, 3, 4])                 # 1D array
+b = np.array([[1, 2, 3], [4, 5, 6]])       # 2D matrix (2 rows, 3 cols)
+
+# 2. Built-in Array Generators
+zeros = np.zeros((2, 3))                   # 2x3 matrix of 0.0
+ones  = np.ones((2, 3))                    # 2x3 matrix of 1.0
+full  = np.full((2, 2), 7)                 # 2x2 matrix filled with 7
+ident = np.eye(3)                          # 3x3 Identity matrix
+
+# 3. Sequences & Random Arrays
+seq1 = np.arange(0, 10, 2)                 # [0, 2, 4, 6, 8] (stop exclusive)
+seq2 = np.linspace(0, 1, 5)                # 5 evenly spaced points: [0., 0.25, 0.5, 0.75, 1.]
+rand = np.random.randint(1, 100, size=(2, 3))  # 2x3 random ints in [1, 100)
+
+# 4. Essential Inspection Attributes
+print(b.shape)     # (2, 3) -> (rows, columns)
+print(b.ndim)      # 2      -> number of dimensions
+print(b.size)      # 6      -> total number of elements
+print(b.dtype)     # int64  -> data type of elements
+```
+
+### 4. Indexing, Slicing & Boolean Masking
+```python
+mat = np.array([[10, 20, 30],
+                [40, 50, 60],
+                [70, 80, 90]])
+
+# 1. 2D Indexing & Slicing: mat[row_slice, col_slice]
+print(mat[0, 1])       # 20 (row 0, col 1)
+print(mat[:2, 1:])     # [[20, 30], [50, 60]] (first 2 rows, cols 1 onward)
+
+# 2. Fancy Indexing (pick specific indices)
+arr = np.array([10, 20, 30, 40, 50])
+print(arr[[0, 2, 4]])  # [10, 30, 50]
+
+# 3. Boolean Masking (Filtering)
+mask = arr > 25        # [False, False, True, True, True]
+print(arr[mask])       # [30, 40, 50]
+print(arr[arr % 20 == 0])  # [20, 40]
+```
+
+### 5. Reshaping & Combining Arrays
+```python
+x = np.arange(1, 7)          # [1, 2, 3, 4, 5, 6]
+
+# 1. Reshape (-1 lets NumPy auto-calculate that dimension)
+m = x.reshape(2, 3)          # [[1, 2, 3], [4, 5, 6]]
+m_auto = x.reshape(3, -1)    # [[1, 2], [3, 4], [5, 6]]
+
+# 2. Flatten to 1D
+flat_copy = m.flatten()      # Returns a NEW copy
+flat_view = m.ravel()        # Returns a view (faster, shares memory)
+
+# 3. Stacking / Concatenating
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+np.vstack((a, b))            # Stack vertically (4x2) -> same as axis=0
+np.hstack((a, b))            # Stack horizontally (2x4) -> same as axis=1
+```
+
+### 6. Vectorized Math, Broadcasting & `axis` Aggregations
+* **Broadcasting**: NumPy automatically expands smaller arrays (like a scalar or 1D row) to match larger shapes during arithmetic without duplicating data in memory.
+* **The `axis` Rule**:
+  * **`axis=0`**: Collapses rows $\rightarrow$ operates **down each column** ($\downarrow$).
+  * **`axis=1`**: Collapses columns $\rightarrow$ operates **across each row** ($\rightarrow$).
+
+```python
+a = np.array([[1, 2, 3],
+              [4, 5, 6]])
+
+# 1. Vectorized Math & Broadcasting
+print(a + 10)                # Adds 10 to every element (scalar broadcast)
+print(a * np.array([1, 2, 3]))  # Multiplies each row by [1, 2, 3]
+
+# 2. Matrix Multiplication
+m1 = np.array([[1, 2], [3, 4]])
+m2 = np.array([[5, 6], [7, 8]])
+print(m1 @ m2)               # Matrix dot product (also np.dot(m1, m2))
+
+# 3. Aggregations & Axis
+print(a.sum())               # 21 (all elements)
+print(a.sum(axis=0))         # [5, 7, 9] (column-wise sums)
+print(a.sum(axis=1))         # [6, 15]   (row-wise sums)
+print(a.mean(), a.std())     # Mean = 3.5, Standard Deviation
+print(a.argmax())            # 5 (index of maximum value in flattened array)
+```
+
+### 7. ⚠️ Common Traps & Gotchas
+* **Slices Return Views, Not Copies**: Unlike Python lists, slicing a NumPy array shares the same memory! Changing `sub = arr[0:2]; sub[0] = 999` **also modifies `arr`**. Always call `arr[0:2].copy()` if you need an independent copy.
+* **Fixed `dtype` Truncation**: Assigning a float (`3.9`) into an integer array silently truncates it to `3`. Specify `dtype=float` when creating arrays if decimals are needed.
+* **`arange` vs `linspace`**: `np.arange(0, 10, 2)` excludes `10` (uses step size), whereas `np.linspace(0, 10, 5)` **includes** `10` (uses total number of points).
+
+---
+
 ## 📊 Quick Revision Matrix
 
 ### The 4 Python Data Structures
@@ -685,3 +804,4 @@ print(add(5, 3))
 10. **OOP Inheritance**: `super().__init__(...)` delegates parent attribute initialization from a subclass.
 11. **Encapsulation**: `__var` triggers name mangling; expose via getter/setter methods.
 12. **Abstraction**: Inherit `ABC` and use `@abstractmethod` to enforce required methods on subclasses.
+13. **NumPy Views**: Slicing an `ndarray` creates a view (shares memory); use `.copy()` to avoid mutating the original.
