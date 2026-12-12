@@ -43,6 +43,7 @@ Welcome to my Python learning repository! This repo documents my journey masteri
 | 23 | [`09decorators`](./09decorators) | [`main.py`](./09decorators/main.py) | Decorators | Higher-order functions, `@decorator` syntax, `wrapper(*args, **kwargs)`, call logging, and execution timer decorator |
 | 24 | [`10numpy`](./10numpy) | [`main.ipynb`](./10numpy/main.ipynb) | NumPy & Jupyter | JupyterLab notebook setup & starter cell |
 | 25 | [`10numpy`](./10numpy) | [`phase-1.ipynb`](./10numpy/phase-1.ipynb) | NumPy — Phase 1 | `np.array` (1D/2D/3D Vector, Matrix, Tensor), List vs NumPy speed benchmark, `zeros`/`ones`/`full`/`random`/`arange`, properties (`shape`, `ndim`, `size`, `dtype`), `reshape`, `flatten` vs `ravel`, and `.T` transpose |
+| 26 | [`10numpy`](./10numpy) | [`phase-2.ipynb`](./10numpy/phase-2.ipynb) | NumPy — Phase 2 | 1D/2D indexing & slicing, sorting (`axis=0`/`1`), boolean masking, fancy indexing, `np.where()`, `concatenate`, `vstack`/`hstack`, shape compatibility, and `np.delete()` |
 
 ---
 
@@ -141,7 +142,7 @@ python "09decorators/main.py"
 - [x] Object-Oriented Programming — Advanced (Encapsulation, Polymorphism, Abstraction, `@classmethod`/`@staticmethod`, Dunder Methods)
 - [x] Decorators (`@decorator`, `wrapper(*args, **kwargs)`, Practical Timer & Logging)
 - [x] NumPy — Phase 1 (Arrays, Speed Benchmark, Vector/Matrix/Tensor, Properties, `reshape`, `flatten`/`ravel`, `.T`)
-- [ ] NumPy — Phase 2 (Indexing, Slicing, Filtering/Masking, Broadcasting, Aggregations)
+- [x] NumPy — Phase 2 (Indexing, Slicing, Sorting, Boolean Masking, Fancy Indexing, `np.where`, `vstack`/`hstack`, `np.delete`)
 
 ---
 
